@@ -1,22 +1,21 @@
 # Binary Predictions of Poisonous Mushrooms
 
-* **This repository holds an attempt to predict the edibility of mushrooms by using Decision Tree and Random Forest classifiers fort he Kaggle Challenge "Binary Predictions of Poisonous Mushrooms"**
+* **This repository holds an attempt to predict the edibility of mushrooms by using Decision Tree and Random Forest classifiers for the Kaggle Challenge "Binary Predictions of Poisonous Mushrooms"**
 "Binary Predictions of Poisonous Mushrooms" Kaggle challenge (https://www.kaggle.com/competitions/playground-series-s4e8/overview)
 
 ## Overview
 
-* This section could contain a short paragraph which include the following:
   * **Definition of the tasks / challenge** - The purpose of this challenge is to use machine learning to analyze a dataset of categorical and numerical variables which describe attributes of mushrooms in order to predict if a mushroom is poisonous or edible. 
   * **Approach** - The approach used in this repository involves training a Decision Tree classifier and a Random Forest classifier on the same preprocessed dataset. The predictive performance of the two classifiers is compared using accuracy scores, confusion matrices, and classification reports. The better-performing model is then used to generate predictions for submission to the Kaggle competition.
   * **Summary of the performance achieved** - The Decision Tree achieved a prediction accuracy of 98.295%, while the Random Forest achieved an accuracy of 98.775%. The Random Forest was selected for submission to the Kaggle competition, resulting in a public score of 0.93297.
 
-## Summary of Workdone
+## Summary of Work Done
 
 The dataset was inspected and found to contain numerous invalid values within the categorical variables. Invalid values were replaced with the string 'Invalid' to preserve observations that may contain information useful to the training of the models. The cleaned dataset was then split into training and testing subsets, and the categorical variables were numerically encoded.
 
 A Decision Tree classifier was implemented using scikit-learn and achieved a prediction accuracy of 98.295%. A Random Forest classifier was then implemented with a maximum depth of 15 and a total of 20 decision trees. This classifier achieved a prediction accuracy of 98.775%, outperforming the individual Decision Tree by 0.480 percentage points.
 
-The trained Random Forest classifier was then used to generate predictions for the unlabeled competition dataset, test.csv. These predictions were exported to submission.csv and submitted to the Kaggle competition, resulting in a final private Matthews Correlation Coefficient (MCC) score of 0.93297.
+The trained Random Forest classifier was then used to generate predictions for the unlabeled competition dataset, test.csv. These predictions were exported to submission.csv and submitted to the Kaggle competition, resulting in a final public Matthews Correlation Coefficient (MCC) score of 0.93297.
 
 ### Data
 
@@ -40,7 +39,7 @@ The trained Random Forest classifier was then used to generate predictions for t
 #### Data Visualization
 
 ![Data Visualization](DataVisualization.png)
-* Data Visualization of categorical variables with invalid values replaced with 'invalid'. 0 refers to poisonous mushrooms, 1 refers to edible mushrooms.
+* Data Visualization of categorical variables with invalid values replaced with 'Invalid'. 0 refers to poisonous mushrooms, 1 refers to edible mushrooms.
 
 ### Problem Formulation
 
@@ -107,7 +106,7 @@ The confusion matrices below illustrate the distribution of correct and incorrec
 
 Both the Decision Tree and Random Forest classifiers demonstrated high predictive accuracy in determining whether a mushroom is poisonous or edible based on its physical characteristics. The Random Forest outperformed the individual Decision Tree, suggesting that combining multiple decision trees improves classification performance for this dataset.
 
-Despite restrictions on the number of trees and maximum depth due to computational limitations, the Random Forest achieved an accuracy of 98.775% and a private Kaggle MCC score of 0.93297. These results demonstrate that a relatively constrained Random Forest can achieve strong predictive performance on a large dataset containing both categorical and numerical variables.
+Despite restrictions on the number of trees and maximum depth due to computational limitations, the Random Forest achieved an accuracy of 98.775% and a public Kaggle MCC score of 0.93297. These results demonstrate that a relatively constrained Random Forest can achieve strong predictive performance on a large dataset containing both categorical and numerical variables.
 
 Further improvements could potentially be achieved through hyperparameter optimization, alternative data cleaning techniques, and the implementation of additional classification algorithms.
 
@@ -130,8 +129,8 @@ Further improvements could potentially be achieved through hyperparameter optimi
 1. Clone the GitHub repository:
 
    ```bash
-   git clone https://github.com/mlecooklive-code/Kaggle_Project.git
-   cd Kaggle_Project
+   git clone https://github.com/mlecooklive-code/Mushroom_Project.git
+   cd Mushroom_Project
    ```
 
 2. Install Git LFS and retrieve the dataset files:
@@ -181,7 +180,7 @@ A random state of 42 was specified for the training/testing split and the Random
 * `train.csv` - Labeled training dataset used for data exploration, preprocessing, model training, and evaluation.
 * `test.csv` - Unlabeled test dataset used to generate predictions for the Kaggle competition.
 * `Mushroom_Final_Classification.ipynb` - Final Jupyter Notebook containing data cleaning, exploratory data analysis, preprocessing, model training, evaluation, and prediction.
-* `DataVisualiztion.png` - Visualization of categorical variable distributions for edible and poisonous mushrooms.
+* `DataVisualization.png` - Visualization of categorical variable distributions for edible and poisonous mushrooms.
 * `DecisionTree_CM.png` - Confusion matrix for the Decision Tree classifier.
 * `RandomForest_CM.png` - Confusion matrix for the Random Forest classifier.
 * `submission.csv` - Final exported CSV file containing the Random Forest predictions submitted to Kaggle.
