@@ -21,19 +21,25 @@ The trained Random Forest classifier was then used to generate predictions for t
 ### Data
 
 * Data:
-  * Type: For example
-    * Input: medical images (1000x1000 pixel jpegs), CSV file: image filename -> diagnosis
-    * Input: CSV file of features, output: signal/background flag in 1st column.
-  * Size: How much data?
-  * Instances (Train, Test, Validation Split): how many data points? Ex: 1000 patients for training, 200 for testing, none for validation
+  * Type: 17 categorical variables, 3 numerical variables
+    * Input: CSV file containing physical characteristics of mushrooms, including cap diameter, cap shape, gill color, stem height, and habitat.
+    * Output: Binary classification of mushrooms as edible (1) or poisonous (0).
+  * Size: 3,116,945 rows
+  * Instances (Train, Test, Validation Split):
+    * Training: 2,493,556 rows (80% of cleaned dataset)
+    * Testing: 623,389 rows (20% of cleaned dataset)
+    * Validation: None
+    * Competition testing: Separate unlabeled dataset provided by Kaggle.
+     
 
 #### Preprocessing / Clean up
 
-* Describe any manipulations you performed to the data.
+* The dataset contained many invalid values in multiple variables. Instead of removing the rows containing these values, the invalid values were instead replaced with the string "Invalid". This was done in order to not lose potentially valuable data. No rows were removed from the training dataset.
+
 
 #### Data Visualization
 
-Show a few visualization of the data and say a few words about what you see.
+
 
 ### Problem Formulation
 
