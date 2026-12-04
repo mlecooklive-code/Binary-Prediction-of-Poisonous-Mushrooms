@@ -177,14 +177,19 @@ A random state of 42 was specified for the training/testing split and the Random
 
 ### Overview of files in repository
 
-* `train.csv` - Labeled training dataset used for data exploration, preprocessing, model training, and evaluation.
-* `test.csv` - Unlabeled test dataset used to generate predictions for the Kaggle competition.
-* `Mushroom_Final_Classification.ipynb` - Final Jupyter Notebook containing data cleaning, exploratory data analysis, preprocessing, model training, evaluation, and prediction.
-* `DataVisualization.png` - Visualization of categorical variable distributions for edible and poisonous mushrooms.
-* `DecisionTree_CM.png` - Confusion matrix for the Decision Tree classifier.
-* `RandomForest_CM.png` - Confusion matrix for the Random Forest classifier.
-* `submission.csv` - Final exported CSV file containing the Random Forest predictions submitted to Kaggle.
-* `README.md` - Project report detailing the problem formulation, methodology, implementation, results, conclusions, and instructions for reproducing the results.
+| File | Description |
+|---|---|
+| `.gitattributes` | Git configuration for tracking large files using Git LFS. |
+| `.gitignore` | Specifies local files excluded from version control. |
+| `DataVisualization.png` | Bar graphs illustrating categorical variable distributions by mushroom classification. |
+| `DecisionTree_CM.png` | Confusion matrix for the Decision Tree classifier. |
+| `Mushroom_Final_Classification.ipynb` | Final notebook containing data cleaning, visualization, preprocessing, model training, evaluation, and prediction. |
+| `README.md` | Project report and instructions for reproducing results. |
+| `RandomForest_CM.png` | Confusion matrix for the Random Forest classifier. |
+| `mushrooms_cleaned.csv` | Cleaned training dataset with invalid categorical values replaced. |
+| `submission.csv` | Final Random Forest predictions submitted to Kaggle. |
+| `test.csv` | Original unlabeled Kaggle competition dataset. |
+| `train.csv` | Original labeled training dataset. |
 
 ### Software Setup
 
