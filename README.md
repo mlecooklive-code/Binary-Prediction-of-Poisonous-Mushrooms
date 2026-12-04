@@ -6,15 +6,17 @@
 ## Overview
 
 * This section could contain a short paragraph which include the following:
-  * **Definition of the tasks / challenge**
-  *
-  * Ex: The task, as defined by the Kaggle challenge is to use a time series of 12 features, sampled daily for 1 month, to predict the next day's price of a stock.
-  * **Your approach** Ex: The approach in this repository formulates the problem as regression task, using deep recurrent neural networks as the model with the full time series of features as input. We compared the performance of 3 different network architectures.
-  * **Summary of the performance achieved** Ex: Our best model was able to predict the next day stock price within 23%, 90% of the time. At the time of writing, the best performance on Kaggle of this metric is 18%.
+  * **Definition of the tasks / challenge** - The purpose of this challenge is to use machine learning to analyze a dataset of categorical and numerical variables which describe attributes of mushrooms in order to predict if a mushroom is poisonous or edible. 
+  * **Approach** - The approach used in this repository involves training a Decision Tree classifier and a Random Forest classifier on the same preprocessed dataset. The predictive performance of the two classifiers is compared using accuracy scores, confusion matrices, and classification reports. The better-performing model is then used to generate predictions for submission to the Kaggle competition.
+  * **Summary of the performance achieved** - The Decision Tree achieved a prediction accuracy of 98.295%, while the Random Forest achieved an accuracy of 98.775%. The Random Forest was selected for submission to the Kaggle competition, resulting in a public score of 0.93297.
 
 ## Summary of Workdone
 
-Include only the sections that are relevant an appropriate.
+The dataset was inspected and found to contain numerous invalid values within the categorical variables. Invalid values were replaced with the string 'Invalid' to preserve observations that may contain information useful to the training of the models. The cleaned dataset was then split into training and testing subsets, and the categorical variables were numerically encoded.
+
+A Decision Tree classifier was implemented using scikit-learn and achieved a prediction accuracy of 98.295%. A Random Forest classifier was then implemented with a maximum depth of 15 and a total of 20 decision trees. This classifier achieved a prediction accuracy of 98.775%, outperforming the individual Decision Tree by 0.480 percentage points.
+
+The trained Random Forest classifier was then used to generate predictions for the unlabeled competition dataset, test.csv. These predictions were exported to submission.csv and submitted to the Kaggle competition, resulting in a final private Matthews Correlation Coefficient (MCC) score of 0.93297.
 
 ### Data
 
