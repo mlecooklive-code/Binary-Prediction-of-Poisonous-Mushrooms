@@ -123,8 +123,6 @@ Further improvements could potentially be achieved through hyperparameter optimi
 
 * **Misclassification Analysis:** Further investigation into the characteristics of incorrectly classified mushrooms could provide insight into the limitations of the models, particularly in cases where poisonous mushrooms are incorrectly classified as edible.
 
-## How to reproduce results
-
 ## How to Reproduce Results
 
 ### Installation and Setup
@@ -180,27 +178,106 @@ A random state of 42 was specified for the training/testing split and the Random
 
 ### Overview of files in repository
 
-* 
+* `train.csv` - Labeled training dataset used for data exploration, preprocessing, model training, and evaluation.
+* `test.csv` - Unlabeled test dataset used to generate predictions for the Kaggle competition.
+* `Mushroom_Final_Classification.ipynb` - Final Jupyter Notebook containing data cleaning, exploratory data analysis, preprocessing, model training, evaluation, and prediction.
+* `DataVisualiztion.png` - Visualization of categorical variable distributions for edible and poisonous mushrooms.
+* `DecisionTree_CM.png` - Confusion matrix for the Decision Tree classifier.
+* `RandomForest_CM.png` - Confusion matrix for the Random Forest classifier.
+* `submission.csv` - Final exported CSV file containing the Random Forest predictions submitted to Kaggle.
+* `README.md` - Project report detailing the problem formulation, methodology, implementation, results, conclusions, and instructions for reproducing the results.
 
 ### Software Setup
-* List all of the required packages.
-* If not standard, provide or point to instruction for installing the packages.
-* Describe how to install your package.
+
+#### Required Python Packages
+
+| Package | Purpose |
+|---|---|
+| `numpy` | Numerical operations and array manipulation |
+| `pandas` | Data loading, cleaning, and manipulation |
+| `matplotlib` | Data visualization |
+| `seaborn` | Statistical data visualization |
+| `scikit-learn` | Data preprocessing, model training, and performance evaluation |
+| `ipython` | Interactive display of data |
+| `jupyterlab` | Execution of the Jupyter Notebook |
+| `pathlib` | File path management (Python standard library) |
+
+#### Installation
+
+The required Python packages can be installed using pip:
+
+```bash
+pip install numpy pandas matplotlib seaborn scikit-learn ipython jupyterlab
+```
+
+Git and Git LFS are also required to clone the repository and retrieve the dataset files. Installation instructions can be found at:
+
+* [Git](https://git-scm.com/downloads)
+* [Git LFS](https://git-lfs.com/)
+
+This project is implemented as a standalone Jupyter Notebook and does not require installation as a separate Python package. Once the repository has been cloned and the required dependencies have been installed, the notebook can be executed directly through JupyterLab.
 
 ### Data
 
-* Point to where they can download the data.
-* Lead them through preprocessing steps, if necessary.
+#### Data Acquisition
+
+The original datasets are available through the [Binary Prediction of Poisonous Mushrooms Kaggle Competition](https://www.kaggle.com/competitions/playground-series-s4e8/data).
+
+The datasets (`train.csv` and `test.csv`) are also included in this repository and can be retrieved using Git LFS:
+
+```bash
+git lfs pull
+```
+
+#### Data Preprocessing
+
+All preprocessing steps are implemented in `Mushroom_Final_Classification.ipynb`. No manual preprocessing is required prior to executing the notebook.
+
+The training data preprocessing procedure consists of the following steps:
+
+1. Load the original training dataset using pandas.
+2. Convert the target variable into binary numerical values, with edible mushrooms represented by 1 and poisonous mushrooms represented by 0.
+3. Remove the `id` column from the training features.
+4. Identify invalid categorical values and replace them with `Invalid` to preserve observations.
+5. Partition the cleaned dataset into 80% training data and 20% testing data using stratified sampling.
+6. Replace missing categorical values with `Missing` and missing numerical values with the median of their respective features.
+7. Transform categorical variables using one-hot encoding.
+
+The preprocessing transformer is fitted exclusively on the training partition and subsequently applied to the local testing partition and the unlabeled Kaggle test dataset.
 
 ### Training
 
-* Describe how to train the model
+Both models can be trained directly by executing the cells in `Mushroom_Final_Classification.ipynb` following data preprocessing.
+
+1. Initialize the Decision Tree classifier using the default scikit-learn hyperparameters.
+2. Train the Decision Tree using the preprocessed training partition and corresponding target labels.
+3. Generate predictions on the local testing partition and evaluate model performance.
+4. Initialize the Random Forest classifier with the following hyperparameters:
+   * `n_estimators = 20`
+   * `max_depth = 15`
+   * `n_jobs = -1`
+   * `random_state = 42`
+5. Train the Random Forest using the same preprocessed training partition and corresponding target labels.
+6. Generate predictions on the local testing partition and evaluate model performance.
+7. Compare the accuracy scores, classification reports, and confusion matrices of both classifiers.
+
+Both models are trained using the scikit-learn `fit()` method, and predictions are generated using the `predict()` method. Training and evaluation are performed automatically when the notebook is executed sequentially.
 
 #### Performance Evaluation
 
-* Describe how to run the performance evaluation.
+Performance evaluation is implemented directly in `Mushroom_Final_Classification.ipynb` following the training of each classifier.
+
+1. Generate predictions on the preprocessed local testing partition using the `predict()` method.
+2. Calculate classification accuracy using `accuracy_score()`.
+3. Generate a classification report using `classification_report()` to obtain precision, recall, F1-score, and support for each class.
+4. Generate a confusion matrix using `confusion_matrix()` and visualize the results using `ConfusionMatrixDisplay()`.
+5. Compare the performance metrics and confusion matrices of both classifiers.
+
+To evaluate performance on the Kaggle competition dataset, execute the remaining notebook cells to generate predictions using the trained Random Forest classifier. Upload the resulting `submission.csv` file to the Kaggle competition to obtain a Matthews Correlation Coefficient (MCC) score.
+
+All local performance evaluation steps are executed automatically when the notebook is run sequentially.
 
 
 ## Citations
 
-* Provide any references.
+* ChatGPT was used as a supplementary resource throughout this project for programming guidance, troubleshooting, clarification of machine learning concepts, and assistance with the organization and formatting of project documentation.
