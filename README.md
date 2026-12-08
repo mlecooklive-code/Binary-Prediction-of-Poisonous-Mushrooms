@@ -1,7 +1,7 @@
 # Binary Predictions of Poisonous Mushrooms
 
 * **This repository holds an attempt to predict the edibility of mushrooms by using Decision Tree and Random Forest classifiers for the Kaggle Challenge "Binary Predictions of Poisonous Mushrooms"**
-"Binary Predictions of Poisonous Mushrooms" Kaggle challenge (https://www.kaggle.com/competitions/playground-series-s4e8/overview)
+* "Binary Predictions of Poisonous Mushrooms" Kaggle challenge (https://www.kaggle.com/competitions/playground-series-s4e8/overview)
 
 ## Overview
 
