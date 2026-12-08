@@ -112,8 +112,6 @@ Further improvements could potentially be achieved through hyperparameter optimi
 
 * **Hyperparameter Optimization:** The next step would be to investigate how increasing the number of trees and maximum depth of the Random Forest affects predictive performance. Given access to greater computational resources, a more extensive hyperparameter search could be conducted.
 
-* **Alternative Classification Models:** Additional ensemble methods, such as Gradient Boosting and XGBoost, could be implemented to determine whether they outperform the Random Forest.
-
 * **Feature Importance:** Further analysis could be conducted to determine which physical and environmental characteristics contribute most significantly to the classification of mushrooms as edible or poisonous.
 
 * **Data Preprocessing:** Alternative methods for handling missing and invalid values could be investigated to determine their impact on model performance.
