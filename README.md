@@ -31,7 +31,7 @@ The trained Random Forest classifier was then used to generate predictions for t
 
 #### Preprocessing / Clean up
 
-* The dataset contained many invalid values in multiple variables. Instead of removing the rows containing these values, the invalid values were instead replaced with the string "Invalid". This was done in order to not lose potentially valuable data. No rows were removed from the training dataset. ID variable was dropped, and 'class' column was changed from 'e' and 'p' (edible and poisonous) to 0 and 1.
+* The dataset contained many invalid values in multiple variables. Instead of removing the rows containing these values, the invalid values were instead replaced with the string "Invalid". This was done in order to not lose potentially valuable data. No rows were removed from the training dataset. ID column was dropped, and 'class' column was changed from 'e' and 'p' (edible and poisonous) to 0 and 1.
 
 
 #### Data Visualization
