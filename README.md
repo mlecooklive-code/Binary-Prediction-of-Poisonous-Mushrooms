@@ -272,4 +272,5 @@ All local performance evaluation steps are executed automatically when the noteb
 
 ## Citations
 
+* Binary Prediction of Poisonous Mushrooms, https://www.kaggle.com/competitions/playground-series-s4e8/overview
 * ChatGPT was used as a supplementary resource throughout this project for programming guidance, troubleshooting, clarification of machine learning concepts, and assistance with the organization and formatting of project documentation.
