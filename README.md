@@ -9,12 +9,6 @@ The purpose of this challenge is to use machine learning to analyze a dataset of
 
 ## Summary of Work Done
 
-The dataset was inspected and found to contain numerous invalid values within the categorical variables. Invalid values were replaced with the string 'Invalid' to preserve observations that may contain information useful to the training of the models. The cleaned dataset was then split into training and testing subsets, and the categorical variables were numerically encoded.
-
-A Decision Tree classifier was implemented using scikit-learn and achieved a prediction accuracy of 98.295%. A Random Forest classifier was then implemented with a maximum depth of 15 and a total of 20 decision trees. This classifier achieved a prediction accuracy of 98.775%, outperforming the individual Decision Tree by 0.480 percentage points.
-
-The trained Random Forest classifier was then used to generate predictions for the unlabeled competition dataset, test.csv. These predictions were exported to submission.csv and submitted to the Kaggle competition, resulting in a final public Matthews Correlation Coefficient (MCC) score of 0.93297.
-
 ### Data
 
 * Data:
@@ -34,7 +28,7 @@ The trained Random Forest classifier was then used to generate predictions for t
 * The dataset contained many invalid values in multiple variables. Instead of removing the rows containing these values, the invalid values were instead replaced with the string "Invalid". This was done in order to not lose potentially valuable data. No rows were removed from the training dataset. ID column was dropped, and 'class' column was changed from 'e' and 'p' (edible and poisonous) to 0 and 1.
 
 
-#### Data Visualization
+### Data Visualization
 
 ![Data Visualization](DataVisualization.png)
 * Data Visualization of categorical variables with invalid values replaced with 'Invalid'. 0 refers to poisonous mushrooms, 1 refers to edible mushrooms.
@@ -65,8 +59,6 @@ The trained Random Forest classifier was then used to generate predictions for t
 * **Software and Hardware:** Both classifiers were implemented using scikit-learn in a Python Jupyter Notebook running through Windows Subsystem for Linux (WSL). Training was performed locally on a Lenovo ThinkPad, with 28 GB of RAM allocated to WSL.
 
 * **Training Duration:** The Decision Tree required significantly less training time than the Random Forest. The initial attempt to train a Random Forest with the default hyperparameters ran for over two hours before the connection was lost. Training was subsequently completed using a reduced number of trees and a restricted maximum depth.
-
-* **Training Curves:** Traditional training curves displaying loss as a function of epochs are not applicable to these classifiers, as neither model uses epoch-based training. Model performance was instead evaluated using accuracy scores, confusion matrices, and classification reports.
 
 * **Stopping Criteria:** The Decision Tree was allowed to grow until its nodes were pure or no further valid splits could be made. For the Random Forest, each individual tree was restricted to a maximum depth of 15, and training concluded once all 20 trees had been constructed.
 
