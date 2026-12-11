@@ -110,6 +110,8 @@ Further improvements could potentially be achieved through hyperparameter optimi
 
 * **Misclassification Analysis:** Further investigation into the characteristics of incorrectly classified mushrooms could provide insight into the limitations of the models, particularly in cases where poisonous mushrooms are incorrectly classified as edible.
 
+* * **Validation Set:** Future work could incorporate a separate validation set in addition to the training and testing sets. This would allow for hyperparameter optimization and model selection without relying on performance metrics obtained from the testing set. The testing set would then be reserved exclusively for final model evaluation, providing a more reliable estimate of the model's ability to generalize to unseen data.
+
 ## How to Reproduce Results
 
 ### Installation and Setup
@@ -117,8 +119,8 @@ Further improvements could potentially be achieved through hyperparameter optimi
 1. Clone the GitHub repository:
 
    ```bash
-   git clone https://github.com/mlecooklive-code/Mushroom_Project.git
-   cd Mushroom_Project
+   git clone https://github.com/mlecooklive-code/Binary-Prediction-of-Poisonous-Mushrooms
+   cd Binary-Prediction-of-Poisonous-Mushrooms
    ```
 
 2. Install Git LFS and retrieve the dataset files:
